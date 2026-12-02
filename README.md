@@ -137,3 +137,15 @@ The nightly monitoring cycle retrieves and validates NASA/JPL data, registers or
 - [Business process diagram (PDF)](docs/business_process/business_process_diagram.pdf)
 - [Business process explanation (PDF)](docs/business_process/business_process_explanation.pdf)
 - [Editable Draw.io source](docs/business_process/business_process_diagram.drawio)
+
+
+## Phase II — Data Sourcing, Normalization and Logical Design
+
+Two source snapshots were analyzed: 958,524 catalogue records and 7,747 close approaches. The logical design contains five related entities and documents the mapping of all 59 raw fields. Oracle implementation and cleaning are deferred to Phase IV.
+
+- [Dataset card](data/dataset_card.md)
+- [Normalization and field mapping](docs/design/normalization.md)
+- [Logical data dictionary](docs/design/data_dictionary.md)
+- [Editable ERD](docs/design/nightwatch_erd.drawio)
+
+Outstanding submission items: original raw files and PNG export; catalogue archive requires large-file storage. Source licences and original download dates remain unverified. The design is a single-snapshot model; designation matching and derived-unit dependencies require validation before implementation.
