@@ -16,7 +16,7 @@ Construct a conceptual nested view from the two flat CSVs: one asteroid with a r
 | 69230 | a0069230 | APO | 17.5 | 69230\|1942-04-26, 1942-04-26T18:19:00Z, 0.00424152772523093 |
 
 ## 1NF
-Remove the repeating approach group: each row contains one approach and scalar values. The approach ID is the observed single-column key; therefore this relation is already in 2NF with respect to that key. Do not invent a composite key to manufacture a partial dependency.
+Remove the repeating approach group: each row contains one approach and scalar values. The approach ID is the observed single-column key; therefore this relation is already in 2NF with respect to that key. Each encounter ID alone determines its observation.
 
 | Approach ID (PK) | Designation | Catalogue ID | Class | Catalogue H | Approach H | UTC date | Distance AU |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -128,7 +128,7 @@ No conversion is performed here. Preserve source-specific H, names and diameter 
 | Approach | id | CLOSE_APPROACH.id | Preserve text; validate format |
 | Approach | designation | ASTEROID.designation / CLOSE_APPROACH.designation | Preserve text; validate format |
 | Approach | full_name | CLOSE_APPROACH.full_name | Preserve text; validate format |
-| Approach | date | CLOSE_APPROACH.date | Parse UTC timestamp |
+| Approach | date | CLOSE_APPROACH.approach_utc | Parse the source timestamp and retain the supplied clock reading |
 | Approach | distance_au | CLOSE_APPROACH.distance_au | Parse NUMBER; blank to NULL |
 | Approach | distance_ld | CLOSE_APPROACH.distance_ld | Parse NUMBER; blank to NULL |
 | Approach | distance_km | CLOSE_APPROACH.distance_km | Parse NUMBER; blank to NULL |
@@ -141,4 +141,4 @@ No conversion is performed here. Preserve source-specific H, names and diameter 
 | Approach | url | CLOSE_APPROACH.url | Preserve text; validate format |
 
 ## Validation before implementation
-Check designation aliases and collisions, source dates, catalogue key uniqueness, and unit rounding. If a designation is ambiguous, use a surrogate asteroid key and a verified identifier mapping instead. The current model is a single-catalogue-snapshot design; historical orbit solutions would require a separate snapshot key. Source licence verification and full quality reporting belong in the dataset card. No Oracle tables have been created.
+Check designation aliases and collisions, source dates, catalogue key uniqueness, and unit rounding. If a designation is ambiguous, use a surrogate asteroid key and a verified identifier mapping instead. The current model is a single-catalogue-snapshot design; historical orbit solutions would require a separate snapshot key. Source licence verification and full quality reporting belong in the dataset card. Phase IV implements this design. See the physical dictionary for the final names and sizes.

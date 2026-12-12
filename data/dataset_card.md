@@ -10,8 +10,8 @@
 | Records | 7747 | 958524 |
 | Columns | 14 | 45 |
 | Record grain | One close approach | One catalogue object snapshot |
-| Licence | Not independently verified | Not independently verified |
-| Collection date | Original download date unconfirmed; supplied by 2026-12-02 | Original download date unconfirmed; supplied by 2026-12-02 |
+| Licence | [AIDb credits NASA/JPL CNEOS for the factual records](https://aidb.si/sources) | [CC0 reported by OpenScience for this Kaggle dataset](https://openscience.vn/chi-tiet-du-lieu/bo-du-lieu-tieu-hanh-tinh-cua-nasa-jpl-11646). The original Kaggle licence label could not be read directly. |
+| Collection date | 2026-12-02 (date received for this project, original download time unknown) | 2026-12-02 (date received for this project, original download time unknown) |
 
 Scientific object names are not personal identifiers. No anonymization is indicated. Original files remain unchanged.
 
@@ -94,4 +94,6 @@ Blank or whitespace-only fields are counted below; no values were changed.
 | rms | 2 | 0.00% |
 
 ## Phase IV checklist
-Validate aliases before merging; retain unmatched encounters; preserve unknown measurements as null; validate numeric and timestamp conversions; compare alternate units and source-specific measurements. No cleaning performed.
+Validate aliases before merging; retain unmatched encounters; preserve unknown measurements as null; validate numeric and timestamp conversions; compare alternate units and source-specific measurements. The quality profile above describes the original files. Phase IV loads 22,895 selected catalogue rows and all 7,747 approaches. The 935,629 remaining catalogue rows are outside the selection. The runnable bundle omits the large Kaggle ZIP and includes the selected staging CSV. Put the extracted original `dataset.csv` in `data/raw/` to keep the complete Phase II source. `tools/prepare_data.py` accepts either that CSV or the original ZIP and can rebuild staging.
+
+The AIDb data page calls the approach time TDB while its CSV uses a Z suffix. The loader preserves the clock digits under the historical column name APPROACH_UTC. It performs no TDB-to-UTC conversion. The imported values support calendar grouping in this exercise. The interface countdown interprets the displayed source timestamp as UTC for an estimate. Do not use these values for precise timing.

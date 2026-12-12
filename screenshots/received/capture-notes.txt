@@ -1,0 +1,8 @@
+Notes on the supplied screenshots
+
+- setup-container-cdb-root-not-project-pdb.png shows CDB$ROOT, not the project PDB.
+- phase3-archive-mode-noarchivelog.png is the initial state before the archive change. tests/results/archive.log shows the later ARCHIVELOG state.
+- The project-PDB creation screenshot contained a plaintext setup password and is intentionally omitted from the project/public bundle.
+- phase7-live-audit-log-overview-admin-events.png and phase7-live-audit-table-admin-events.png show KENNY_ADMIN audit entries, not employee activity.
+- The live dashboard screenshot shows 7,748 encounters, one above the 7,747-row source snapshot.
+- phase6-audit-log-query-in-editor.png shows the SQL in the editor but no visible query results.

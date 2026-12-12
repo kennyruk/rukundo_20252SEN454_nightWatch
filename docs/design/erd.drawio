@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Night Watch physical ERD">
+    <mxGraphModel page="1" pageWidth="1680" pageHeight="1240">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Night Watch  /  Oracle physical model&lt;br&gt;PK  primary key      FK  foreign key&lt;br&gt;UQ  unique           CK  check&lt;br&gt;NN  required&lt;br&gt;||  exactly one      o|  zero or one&lt;br&gt;Crow’s foot with circle   zero or many&lt;br&gt;HOLIDAYS and AUDIT_LOG are independent." vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=middle;spacing=12;fillColor=#eff6ff;strokeColor=#afbdd2;fontSize=14;">
+          <mxGeometry as="geometry" x="20" y="650" width="440" height="215" />
+        </mxCell>
+        <mxCell id="asteroid" value="&lt;b&gt;ASTEROID&lt;/b&gt;&lt;hr&gt;PK  designation  VARCHAR2(64 CHAR)  NN" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="570" y="175" width="440" height="69" />
+        </mxCell>
+        <mxCell id="catalogue_object" value="&lt;b&gt;CATALOGUE_OBJECT&lt;/b&gt;&lt;hr&gt;PK/FK  designation  VARCHAR2(64 CHAR)  NN&lt;br&gt;UQ  id  VARCHAR2(80 CHAR)  NN&lt;br&gt;spkid  VARCHAR2(50 CHAR)&lt;br&gt;full_name  VARCHAR2(260 CHAR)&lt;br&gt;name  VARCHAR2(160 CHAR)&lt;br&gt;prefix  VARCHAR2(12 CHAR)&lt;br&gt;CK  neo  VARCHAR2(1 CHAR)&lt;br&gt;CK  pha  VARCHAR2(1 CHAR)" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="80" width="440" height="216" />
+        </mxCell>
+        <mxCell id="physical_properties" value="&lt;b&gt;PHYSICAL_PROPERTIES&lt;/b&gt;&lt;hr&gt;PK/FK  designation  VARCHAR2(64 CHAR)  NN&lt;br&gt;h  NUMBER&lt;br&gt;CK  diameter  NUMBER&lt;br&gt;albedo  NUMBER&lt;br&gt;CK  diameter_sigma  NUMBER" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="406" width="440" height="153" />
+        </mxCell>
+        <mxCell id="orbit_solution" value="&lt;b&gt;ORBIT_SOLUTION&lt;/b&gt;&lt;hr&gt;PK/FK  designation  VARCHAR2(64 CHAR)  NN&lt;br&gt;orbit_id  VARCHAR2(80 CHAR)&lt;br&gt;epoch  NUMBER&lt;br&gt;epoch_mjd  NUMBER&lt;br&gt;epoch_cal  NUMBER&lt;br&gt;equinox  VARCHAR2(20 CHAR)&lt;br&gt;e  NUMBER&lt;br&gt;a  NUMBER&lt;br&gt;q  NUMBER&lt;br&gt;i  NUMBER&lt;br&gt;om  NUMBER&lt;br&gt;w  NUMBER&lt;br&gt;ma  NUMBER&lt;br&gt;ad  NUMBER&lt;br&gt;n  NUMBER&lt;br&gt;tp  NUMBER&lt;br&gt;tp_cal  NUMBER&lt;br&gt;per  NUMBER&lt;br&gt;per_y  NUMBER&lt;br&gt;moid  NUMBER&lt;br&gt;moid_ld  NUMBER&lt;br&gt;sigma_e  NUMBER&lt;br&gt;sigma_a  NUMBER&lt;br&gt;sigma_q  NUMBER&lt;br&gt;sigma_i  NUMBER&lt;br&gt;sigma_om  NUMBER&lt;br&gt;sigma_w  NUMBER&lt;br&gt;sigma_ma  NUMBER&lt;br&gt;sigma_ad  NUMBER&lt;br&gt;sigma_n  NUMBER&lt;br&gt;sigma_tp  NUMBER&lt;br&gt;sigma_per  NUMBER&lt;br&gt;class  VARCHAR2(20 CHAR)&lt;br&gt;rms  NUMBER" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="1180" y="80" width="440" height="762" />
+        </mxCell>
+        <mxCell id="close_approach" value="&lt;b&gt;CLOSE_APPROACH&lt;/b&gt;&lt;hr&gt;PK  id  VARCHAR2(110 CHAR)  NN&lt;br&gt;FK  designation  VARCHAR2(64 CHAR)  NN&lt;br&gt;full_name  VARCHAR2(260 CHAR)&lt;br&gt;approach_utc  TIMESTAMP(0)&lt;br&gt;CK  distance_au  NUMBER&lt;br&gt;distance_ld  NUMBER&lt;br&gt;distance_km  NUMBER&lt;br&gt;CK  distance_min_au  NUMBER&lt;br&gt;CK  distance_max_au  NUMBER&lt;br&gt;CK  velocity_km_s  NUMBER&lt;br&gt;abs_magnitude_h  NUMBER&lt;br&gt;CK  diameter_km  NUMBER&lt;br&gt;time_uncertainty  VARCHAR2(100 CHAR)&lt;br&gt;url  VARCHAR2(1000 CHAR)" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="570" y="410" width="440" height="342" />
+        </mxCell>
+        <mxCell id="risk_rule" value="&lt;b&gt;RISK_RULE&lt;/b&gt;&lt;hr&gt;PK/CK  severity  VARCHAR2(10 CHAR)  NN&lt;br&gt;UQ/CK  priority  NUMBER  NN&lt;br&gt;CK  max_au  NUMBER  NN" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="956" width="440" height="111" />
+        </mxCell>
+        <mxCell id="alert" value="&lt;b&gt;ALERT&lt;/b&gt;&lt;hr&gt;PK  alert_id  NUMBER  NN&lt;br&gt;FK/UQ  approach_id  VARCHAR2(110 CHAR)&lt;br&gt;FK  severity  VARCHAR2(10 CHAR)  NN&lt;br&gt;CK  status  VARCHAR2(12 CHAR)  NN&lt;br&gt;created_at  TIMESTAMP(6) WITH TIME ZONE  NN" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;">
+          <mxGeometry as="geometry" x="570" y="956" width="440" height="153" />
+        </mxCell>
+        <mxCell id="catalogue_object-designation" value="NO ACTION" edge="1" parent="1" source="asteroid" target="catalogue_object" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#ffffff;strokeColor=#35506b;exitX=0.0;exitY=0.391304347826087;entryX=1.0;entryY=0.5648148148148148;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="physical_properties-designation" value="CASCADE" edge="1" parent="1" source="asteroid" target="physical_properties" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#ffffff;strokeColor=#35506b;exitX=0.0;exitY=0.7971014492753623;entryX=1.0;entryY=0.5163398692810458;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="orbit_solution-designation" value="CASCADE" edge="1" parent="1" source="asteroid" target="orbit_solution" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#ffffff;strokeColor=#35506b;exitX=1.0;exitY=0.4782608695652174;entryX=0.0;entryY=0.1679790026246719;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="close_approach-designation" value="NO ACTION" edge="1" parent="1" source="asteroid" target="close_approach" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;labelBackgroundColor=#ffffff;strokeColor=#35506b;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="alert-approach_id" value="SET NULL" edge="1" parent="1" source="close_approach" target="alert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERzeroToOne;endArrow=ERzeroToOne;startFill=0;endFill=0;labelBackgroundColor=#ffffff;strokeColor=#35506b;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="alert-severity" value="NO ACTION" edge="1" parent="1" source="risk_rule" target="alert" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;labelBackgroundColor=#ffffff;strokeColor=#35506b;exitX=1.0;exitY=0.4864864864864865;entryX=0.0;entryY=0.35294117647058826;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="holidays" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;" value="&lt;b&gt;HOLIDAYS&lt;/b&gt;&lt;hr&gt;PK/CK  holiday_date  DATE  NN&lt;br&gt;holiday_name  VARCHAR2(150 CHAR)  NN">
+          <mxGeometry as="geometry" x="1180" y="865" width="440" height="90" />
+        </mxCell>
+        <mxCell id="audit_log" vertex="1" parent="1" style="html=1;rounded=0;align=left;verticalAlign=top;spacing=12;fillColor=#f4f7fc;strokeColor=#35506b;fontFamily=monospace;fontSize=13;" value="&lt;b&gt;AUDIT_LOG&lt;/b&gt;&lt;hr&gt;PK  audit_id  NUMBER  NN&lt;br&gt;database_user  VARCHAR2(128 CHAR)  NN&lt;br&gt;attempted_at  TIMESTAMP(6) WITH TIME ZONE  NN&lt;br&gt;effective_date  DATE  NN&lt;br&gt;pdb_name  VARCHAR2(128 CHAR)  NN&lt;br&gt;table_name  VARCHAR2(128 CHAR)  NN&lt;br&gt;CK  operation  VARCHAR2(6 CHAR)  NN&lt;br&gt;CK  result  VARCHAR2(7 CHAR)  NN&lt;br&gt;reason  VARCHAR2(200 CHAR)  NN">
+          <mxGeometry as="geometry" x="1180" y="988" width="440" height="237" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,56 @@
+Session altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+Before the change
+
+NAME      LOG_MODE     OPEN_MODE            CAPTURED_AT
+--------- ------------ -------------------- ---------------------------------------------------------------------------
+XE        NOARCHIVELOG READ WRITE           12-DEC-26 05.19.03.637000 PM +02:00
+
+1 row selected.
+
+
+PL/SQL procedure successfully completed.
+
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+ORACLE instance started.
+
+Total System Global Area 1610608792 bytes
+Fixed Size                  9855128 bytes
+Variable Size             452984832 bytes
+Database Buffers         1140850688 bytes
+Redo Buffers                6918144 bytes
+Database mounted.
+
+Database altered.
+
+
+Database altered.
+
+After the change
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            C:\APP\USER\PRODUCT\21C\ORADATA\XE\nightwatch_archive
+Oldest online log sequence     2
+Next log sequence to archive   4
+Current log sequence           4
+
+NAME      LOG_MODE     OPEN_MODE            CAPTURED_AT
+--------- ------------ -------------------- ---------------------------------------------------------------------------
+XE        ARCHIVELOG   READ WRITE           12-DEC-26 05.19.37.365000 PM +02:00
+
+1 row selected.
+
+
+PDB_NAME                         OPEN_MODE
+-------------------------------- ----------
+D_20252SEN454_KENNY_NWATCH_DB    READ WRITE
+
+1 row selected.

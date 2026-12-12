@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Rukundo Kenny | 20252SEN454 | Group D | Night Watch -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="nw-token" content="__NW_TOKEN__">
+<title>Night Watch · Encounter desk</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="sky.js"></script></head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg viewBox="0 0 17 17" width="34" height="34" aria-hidden="true" shape-rendering="crispEdges"><path fill="#89f4c5" d="M6 1h2v4h2v2h3v2h-3v2H8v4H6v-4H4V9H1V7h3V5h2Z"/><path fill="#ff96b8" d="M13 0h1v2h2v1h-2v2h-1V3h-2V2h2z"/><path fill="#091125" d="M6 7h2v2H6z"/></svg>Night Watch</div>
+<nav aria-label="Workspace"><button data-nav="events" aria-current="page">Encounters</button><button data-nav="alerts">Alerts</button><button data-nav="audit">Audit log</button></nav>
+<span id="source" role="status">Connecting…</span></div></header>
+<main class="wrap">
+<div class="hero"><canvas id="sky" aria-hidden="true"></canvas><button id="motion" type="button" aria-label="Toggle sky animation">Pause sky</button><div class="caption"><div class="eyebrow">EARTH / CLOSE APPROACHES</div><h1 id="heading">Encounter desk</h1></div>
+<div class="actions"><button id="refresh" class="btn">↻ &nbsp; Refresh</button><button id="new" class="primary btn" disabled>＋ &nbsp;Record encounter</button></div></div>
+<div id="notice" role="status" hidden></div>
+<div id="ready" hidden>
+<section id="tiles" aria-label="All records"></section>
+<div id="observations">
+<section class="graphs"><div class="panel chart"><div class="row"><h2 id="chartTitle">Encounters by decade</h2><span id="countLabel"></span></div>
+<div id="plot"></div><div class="row key"><span id="graphHint">Select a bar to filter</span><button class="link" id="clearTime">All dates</button></div></div>
+<div class="panel dark"><div class="row"><h2>Closest in view</h2><span class="small">DISTANCE IN AU</span></div>
+<div id="nearest"></div></div></section>
+<section class="panel results"><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="find" aria-label="Search encounters" placeholder="Search designation, name or ID"></label>
+<select id="level" aria-label="Screening band"><option value="">All distances</option><option>HIGH</option><option>WATCH</option><option value="NONE">Outside bands</option></select>
+<select id="state" aria-label="Review status"><option value="">All statuses</option><option value="OPEN">Open</option><option value="ACKNOWLEDGED">Acknowledged</option></select>
+<select id="sort" aria-label="Order by"><option value="au">Closest first</option><option value="next">Upcoming only</option><option value="early">Earliest first</option><option value="late">Latest first</option></select>
+<button id="reset" class="link">Reset</button></div>
+<div class="scroll"><table><thead><tr><th>Designation</th><th>Approach date</th><th>Distance (AU)</th><th>Speed (km/s)</th><th>Band</th><th>Review</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+<div class="row paging"><span id="resultCount"></span><div><button class="btn" id="back">Previous</button> <button class="btn" id="forward">Next</button></div></div>
+</section><p class="fine" id="rule"></p></div>
+<section id="audit" class="panel" hidden><div class="row"><h2>Last 100 policy decisions</h2><select id="decision" aria-label="Policy result"><option value="">All decisions</option><option>ALLOWED</option><option>DENIED</option></select></div>
+<p>Allowed means the statement passed the date rule. A later rollback keeps the decision. An effective date can differ from the clock during an owner test.</p>
+<div class="scroll"><table><thead><tr><th>Kigali time</th><th>Database user</th><th>Effective date</th><th>Table</th><th>Action</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="auditList"></tbody></table></div></section>
+<footer><span id="identity"></span><span id="clock"></span></footer></div></main>
+<dialog id="detail" aria-labelledby="objectTitle"><div class="row"><span class="eyebrow">ENCOUNTER DETAILS</span><button class="close" aria-label="Close details">×</button></div><h2 id="objectTitle"></h2><div id="details"></div><button id="ack" class="btn primary">Acknowledge alert</button><p class="message" role="alert"></p></dialog>
+<dialog id="editor" aria-labelledby="editorTitle"><div class="row"><h2 id="editorTitle">Record encounter</h2><button class="close" aria-label="Close form">×</button></div>
+<form id="recordForm"><label>Encounter ID<input required maxlength="110" name="id" placeholder="A unique source ID"></label><label>Designation<input required maxlength="64" name="des" placeholder="e.g. 2340"></label>
+<label>Observation time (UTC)<input required type="datetime-local" step="1" name="utc"></label><label>Nominal distance (AU)<input required inputmode="decimal" name="au" pattern="[0-9]{1,9}([.][0-9]{1,26})?" placeholder="e.g. 0.0042"></label>
+<p id="policy"></p><p class="message" role="alert"></p><button type="submit" class="btn primary">Save in Oracle</button></form></dialog>
+</body></html>

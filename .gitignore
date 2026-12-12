@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+/data/raw/dataset.csv
+/data/staging/catalogue.csv
+/data/raw/archive.zip
+/data/archive.zip
+/archive.zip
+/Phase7-missing-files.zip
+/screenshots/*.log
+/trace/*_trace_path.txt
+/trace/*.trc
+/trace/*.trm
+/trace/previous/
+/screenshots/nightwatch_build_complete.txt

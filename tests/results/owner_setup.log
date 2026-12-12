@@ -1,0 +1,67 @@
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME                         CONNECTED_AS              CAPTURED_AT
+-------------------------------- ------------------------- ---------------------------------------------------------------------------
+D_20252SEN454_KENNY_NWATCH_DB    KENNY_ADMIN               12-DEC-26 05.19.46.554000 PM +02:00
+
+1 row selected.
+
+
+PDB_NAME                         CAPTURED_AT
+-------------------------------- ---------------------------------------------------------------------------
+D_20252SEN454_KENNY_NWATCH_DB    12-DEC-26 05.19.46.557000 PM +02:00
+
+1 row selected.
+
+
+PDB_NAME                         OPEN_MODE  RES
+-------------------------------- ---------- ---
+D_20252SEN454_KENNY_NWATCH_DB    READ WRITE NO
+
+1 row selected.
+
+
+USERNAME                                                                                                                         DEFAULT_TABLESPACE             TEMPORARY_TABLESPACE
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ------------------------------
+KENNY_ADMIN                                                                                                                      NIGHTWATCH_DATA                NIGHTWATCH_TEMP
+
+1 row selected.
+
+
+TABLESPACE_NAME       MAX_BYTES
+-------------------- ----------
+NIGHTWATCH_DATA              -1
+NIGHTWATCH_IDX               -1
+
+2 rows selected.
+
+
+TABLESPACE_NAME      CURRENT_MB AUT    NEXT_MB     MAX_MB
+-------------------- ---------- --- ---------- ----------
+NIGHTWATCH_DATA             100 YES         10       1024
+NIGHTWATCH_IDX               50 YES         10        500
+NIGHTWATCH_TEMP              50 YES         10        500
+
+3 rows selected.
+
+
+NAME      LOG_MODE     OPEN_MODE
+--------- ------------ --------------------
+XE        ARCHIVELOG   READ WRITE
+
+1 row selected.
+
+
+GRANTEE                                                                                                                          GRA
+-------------------------------------------------------------------------------------------------------------------------------- ---
+KENNY_ADMIN                                                                                                                      DBA
+
+1 row selected.
+
+PASS Phase III file settings, DBA role and unlimited project quotas.
+
+PL/SQL procedure successfully completed.

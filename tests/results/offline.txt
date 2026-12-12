@@ -1,0 +1,27 @@
+test_bind_transport (test_local.Application.test_bind_transport) ... ok
+test_client_contract (test_local.Application.test_client_contract) ... ok
+test_http_preview (test_local.Application.test_http_preview) ... ok
+test_sqlplus_completion (test_local.Application.test_sqlplus_completion) ... ok
+test_distance_conversion_and_countdown (test_local.Files.test_distance_conversion_and_countdown) ... ok
+test_extracted_catalogue_csv_input (test_local.Files.test_extracted_catalogue_csv_input) ... ok
+test_hashes (test_local.Files.test_hashes) ... ok
+test_launcher_scripts (test_local.Files.test_launcher_scripts) ... ok
+test_physical_model_and_field_map (test_local.Files.test_physical_model_and_field_map) ... ok
+test_projection (test_local.Files.test_projection) ... ok
+test_resume (test_local.Files.test_resume) ... ok
+test_scripts (test_local.Files.test_scripts) ... ok
+test_shapes_and_keys (test_local.Files.test_shapes_and_keys) ... ok
+test_source_constraints (test_local.Files.test_source_constraints) ... ok
+test_trace_parser (test_local.Files.test_trace_parser) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.297s
+
+OK
+{
+  "catalogue_scanned": 1,
+  "catalogue_selected": 1,
+  "approaches_selected": 1,
+  "distinct_approach_designations": 1,
+  "matched_approaches": 1
+}
