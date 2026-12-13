@@ -75,11 +75,15 @@ The [pipeline image](docs/pipeline/data_pipeline.png) and [editable drawing](doc
 
 ### Challenges
 
-The main data issue was that 4,516 approaches did not have an exact catalogue designation match. The loader keeps those encounters instead of discarding them. The catalogue also has many missing names and physical measurements, so unknown values remain unknown. The Kaggle archive is large; the runnable project uses a selected staging file. Oracle external-table and trace paths depend on the local Windows XE installation, so the launcher checks local paths and logs each setup phase.
+- **Matching the two datasets.** Of the 7,747 close approaches, 4,516 had no exact match in the asteroid catalogue. An inner join would have dropped more than half the encounters. I kept each encounter under its source designation so reviewers can still find it even when catalogue details are missing.
+- **Handling missing measurements.** Some asteroids have no recorded diameter. I kept those values as `NULL` because entering zero would distort averages and make an unknown diameter look like a measurement.
+- **Tracking repeat visits.** The same asteroid can pass Earth several times. I stored each pass in `CLOSE_APPROACH` and linked it to `ASTEROID` so a new observation preserves the dates and distances of earlier passes.
 
 ### Future improvements
 
-Next improvements would be a verified designation crosswalk, refreshed source snapshots with provenance dates, and a reviewed approach for showing scientific impact probabilities separately from the project's distance bands. The full Oracle trace comparison and the student's Phase VI feedback still need to be added after the live run.
+- **Search by alternative names.** Add a table of verified aliases so reviewers can find the same asteroid under different designations without accidentally merging unrelated objects.
+- **Keep observations up to date.** Import new NASA/JPL records on a schedule, check for duplicates and display the last successful update on the dashboard.
+- **Make repeat visits easier to compare.** Add a chart showing each pass by date and miss distance. Reviewers could quickly spot the closest recorded pass and open its measurements.
 
 ## Final presentation
 
