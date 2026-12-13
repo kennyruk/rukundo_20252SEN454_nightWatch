@@ -55,7 +55,7 @@ For a new local setup, run `RUN-NIGHT-WATCH.cmd` and choose **1**. The launcher 
 
 After setup, choose **2** for a live session. The launcher asks for the `NW_EMPLOYEE_TEST` password and opens the app against `//localhost:1521/d_20252sen454_kenny_nwatch_db`. The employee can read the reports and use the approved record and acknowledgement procedures; direct base-table updates and policy changes are restricted. Choose **3** for the read-only CSV preview. Keep the terminal open while the app runs.
 
-The [available logs](tests/results/) cover owner setup, EM Express, archive configuration and offline checks. Verify loading against the [expected results](tests/README.md) on the local PDB. The 15 Python offline checks pass in this workspace. The Oracle policy-test and SQL Trace results must come from a live run on the project PDB; they are not inferred from the offline checks.
+The [available logs](tests/results/) cover owner setup, EM Express, archive configuration and offline checks. Verify loading against the [expected results](tests/README.md) on the local PDB. The 15 Python offline checks pass in this workspace. The offline checks do not verify the full Oracle policy suite.
 
 ## PL/SQL and security
 

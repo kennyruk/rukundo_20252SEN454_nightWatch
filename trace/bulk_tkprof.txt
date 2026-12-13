@@ -1,0 +1,208 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Sun Dec 13 09:17:04 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: [local path omitted]
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 5pxrbbpz4w3nx Plan Hash: 2392320888
+
+UPDATE ALERT SET STATUS = 'ACKNOWLEDGED' 
+WHERE
+ ALERT_ID IN (SELECT ALERT_ID FROM ALERT WHERE STATUS='OPEN' ORDER BY 
+  ALERT_ID FETCH FIRST 100 ROWS ONLY)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0         40        105         100
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0         40        105         100
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  ALERT (cr=40 pr=0 pw=0 time=3165 us starts=1)
+       100        100        100   NESTED LOOPS  (cr=40 pr=0 pw=0 time=1104 us starts=1 cost=11 size=52 card=1)
+       100        100        100    VIEW  VW_NSO_1 (cr=31 pr=0 pw=0 time=699 us starts=1 cost=10 size=1300 card=100)
+       100        100        100     SORT UNIQUE (cr=31 pr=0 pw=0 time=589 us starts=1)
+       100        100        100      VIEW  (cr=31 pr=0 pw=0 time=556 us starts=1 cost=10 size=1500 card=100)
+       100        100        100       WINDOW SORT PUSHED RANK (cr=31 pr=0 pw=0 time=543 us starts=1 cost=10 size=140868 card=3612)
+      3612       3612       3612        TABLE ACCESS FULL ALERT (cr=31 pr=0 pw=0 time=216 us starts=1 cost=9 size=140868 card=3612)
+       100        100        100    INDEX UNIQUE SCAN PK_ALERT (cr=9 pr=0 pw=0 time=83 us starts=100 cost=0 size=39 card=1)(object id 75743)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            2        0.00          0.00
+  asynch descriptor resize                        1        0.00          0.00
+  Disk file operations I/O                        1        0.00          0.00
+********************************************************************************
+
+SQL ID: a9v1q0hjmmtw4 Plan Hash: 3105715637
+
+SELECT HOLIDAY_NAME 
+FROM
+ HOLIDAYS WHERE HOLIDAY_DATE = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           0
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  TABLE ACCESS BY INDEX ROWID HOLIDAYS (cr=1 pr=0 pw=0 time=11 us starts=1 cost=1 size=311 card=1)
+         0          0          0   INDEX UNIQUE SCAN PK_HOLIDAYS (cr=1 pr=0 pw=0 time=8 us starts=1 cost=1 size=0 card=1)(object id 75769)
+
+********************************************************************************
+
+SQL ID: 7t2vzmmcqwbr7 Plan Hash: 3184847548
+
+INSERT INTO AUDIT_LOG ( DATABASE_USER, ATTEMPTED_AT, EFFECTIVE_DATE, PDB_NAME,
+   TABLE_NAME, OPERATION, RESULT, REASON ) 
+VALUES
+ ( SYS_CONTEXT('USERENV','SESSION_USER'), SYSTIMESTAMP, :B4 , 
+  SYS_CONTEXT('USERENV','CON_NAME'), :B3 , :B2 , CASE WHEN :B1 IS NULL THEN 
+  'ALLOWED' ELSE 'DENIED' END, COALESCE(:B1 ,'Weekend without a listed 
+  holiday') )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1          9           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          1          9           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=1 pr=0 pw=0 time=128 us starts=1)
+         1          1          1   SEQUENCE  NW_AUDIT_SEQ (cr=0 pr=0 pw=0 time=20 us starts=1)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            1        0.00          0.00
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          1           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          1           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 2)
+********************************************************************************
+
+SQL ID: g5b1bw2s22pj2 Plan Hash: 0
+
+ROLLBACK TO NW_TRACE_TX
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0        203           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0        203           0
+
+Misses in library cache during parse: 0
+Parsing user id: 108     (recursive depth: 1)
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      0      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        0      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        5      0.00       0.00          0          0          0           0
+Execute      5      0.00       0.00          0         41        318         101
+Fetch        1      0.00       0.00          0          1          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       11      0.00       0.00          0         42        318         101
+
+Misses in library cache during parse: 0
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            3        0.00          0.00
+  asynch descriptor resize                        1        0.00          0.00
+  Disk file operations I/O                        1        0.00          0.00
+
+    5  user  SQL statements in session.
+    0  internal SQL statements in session.
+    5  SQL statements in session.
+********************************************************************************
+Trace file: [local path omitted]
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       1  session in tracefile.
+       5  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       5  SQL statements in trace file.
+       5  unique SQL statements in trace file.
+      87  lines in trace file.
+       0  elapsed seconds in trace file.
+
+
