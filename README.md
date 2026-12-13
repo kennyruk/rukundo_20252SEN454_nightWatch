@@ -6,7 +6,13 @@ AUCA · INSY 8311 Database Development with PL/SQL · Instructor Eric Maniraguha
 
 Night Watch stores asteroid catalogue information and individual close approaches in Oracle. It keeps encounters even when an exact catalogue match is missing, then uses PL/SQL rules to put close approaches in a review queue. The Python interface is the project innovation.
 
+## Phase 0 research and proposal
+
+[Research log with eight sources](docs/research/research_log.md) · [Proposal in Markdown](docs/proposal/proposal.md) · [Two-page PDF](docs/proposal/Proposal.pdf) · [Proposal slides](docs/proposal/Phase-0-Proposal.pptx)
+
 ## Problem and objectives
+
+The main objective is to give reviewers a complete history of recorded passes and a traceable way to prioritize them.
 
 A catalogue describes an object, while a close-approach row describes one pass. An object can have many passes, and an exact join between the supplied sources would lose 4,516 encounters. The database keeps the object and encounter facts separate while preserving unmatched encounters.
 
@@ -32,22 +38,24 @@ The large Kaggle archive is not included. Prepared staging files are in `data/st
 
 **Phase II:** [Normalization to 3NF](docs/design/normalization.md), [ERD](docs/design/erd.png), [editable ERD](docs/design/erd.drawio) and [data dictionary](docs/design/data_dictionary.md). `ASTEROID` links the catalogue and approach records; physical properties, orbit solutions, encounters, risk rules, alerts, holidays and audit history have separate tables.
 
+![Night Watch entity relationships](docs/design/erd.png)
+
 ## Build and run
 
-Use Windows with Oracle Database XE 21c, SQL*Plus, TKPROF and Python 3.9 or newer. Python uses its standard library; no `pip` packages, APEX, ORDS, Flask or Node server are needed. See [START-HERE.md](START-HERE.md) for prerequisites and password prompts.
+Use Windows with Oracle Database XE 21c, SQL*Plus, TKPROF and Python 3.9 or newer. Python uses its standard library; no `pip` packages, APEX, ORDS, Flask or Node server are needed. Start the local XE service and listener. Run the launcher from the project root with local Oracle administration rights. Enter distinct owner, employee and reader passwords at the prompts. Keep credentials out of scripts and logs.
 
 For a new local setup, run `RUN-NIGHT-WATCH.cmd` and choose **1**. The launcher runs the scripts in this order:
 
-1. `database/setup/01_create_pdb.sql` through `07_stage_directory.sql` create or verify the PDB, accounts, tablespaces and import directory.
-2. `database/ddl/01_create_tables.sql` through `04_views.sql` define tables, constraints, indexes and views.
-3. `database/dml/05_staging_load.sql`, `06_clean.sql` and `07_load_tables.sql` stage, clean and load the data.
-4. `plsql/functions/`, `plsql/packages/`, `plsql/procedures/` and `plsql/triggers/` compile the business logic and controls.
-5. `database/tests/`, then `tests/00_check_compilation.sql` through `tests/06_innovation.sql`, check the schema, rules, roles, audit and interface calls.
-6. `trace/01_row.sql` and `trace/02_bulk.sql` collect the two update traces; TKPROF formats the measurements for the Phase VI report.
+1. In [run.py](run.py), the launcher verifies the files and prepares the staging directory. Under `database/setup/` it runs 01, 02, 03, 07, 04_archive_log, 05 and then attempts 06 for EM Express. It verifies the owner connection with 05 again.
+2. Run order for the schema is DDL 01–02, DML 05–06, then DML 07 for the first load or database test 10 for a repeat check. Indexes and views follow in DDL 03–04.
+3. The launcher installs functions, the collection type, package specification and body, procedures 06–08 and the initial alert seed when needed. It then installs audit tables, policy code and triggers 01–05 and checks compilation.
+4. Access control 06 precedes the dashboard SQL, nightly procedure, compilation check and scheduler job.
+5. [Owner tests](tests/05_run_owner_tests.sql) run compilation, constraints, cascades, validation, business rules, policy, reports and analytics. Employee test 04 runs before reader test 03. The owner then runs the audit query and innovation test 06.
+6. [Trace scripts](trace/) run 01 then 02. Check for both TKPROF outputs and the comparison before relying on the refreshed report. Option 6 retries tracing.
 
 After setup, choose **2** for a live session. The launcher asks for the `NW_EMPLOYEE_TEST` password and opens the app against `//localhost:1521/d_20252sen454_kenny_nwatch_db`. The employee can read the reports and use the approved record and acknowledgement procedures; direct base-table updates and policy changes are restricted. Choose **3** for the read-only CSV preview. Keep the terminal open while the app runs.
 
-The setup logs in `tests/results/` confirm the PDB, data load and final ARCHIVELOG state. The 15 Python offline checks pass in this workspace. The Oracle policy-test and SQL Trace results must come from a live run on the project PDB; they are not inferred from the offline checks.
+The [available logs](tests/results/) cover owner setup, EM Express, archive configuration and offline checks. Verify loading against the [expected results](tests/README.md) on the local PDB. The 15 Python offline checks pass in this workspace. The Oracle policy-test and SQL Trace results must come from a live run on the project PDB; they are not inferred from the offline checks.
 
 ## PL/SQL and security
 
@@ -65,9 +73,17 @@ The app connects to the project PDB through SQL*Plus using the employee account.
 
 The [pipeline image](docs/pipeline/data_pipeline.png) and [editable drawing](docs/pipeline/data_pipeline.drawio) show the eight stages from the two source files through design, Oracle, PL/SQL, security and the Python interface to the review results. The diagram is an editable draft and must be redrawn and checked by the student before final submission, as required by the brief.
 
+### Challenges
+
 The main data issue was that 4,516 approaches did not have an exact catalogue designation match. The loader keeps those encounters instead of discarding them. The catalogue also has many missing names and physical measurements, so unknown values remain unknown. The Kaggle archive is large; the runnable project uses a selected staging file. Oracle external-table and trace paths depend on the local Windows XE installation, so the launcher checks local paths and logs each setup phase.
 
+### Future improvements
+
 Next improvements would be a verified designation crosswalk, refreshed source snapshots with provenance dates, and a reviewed approach for showing scientific impact probabilities separately from the project's distance bands. The full Oracle trace comparison and the student's Phase VI feedback still need to be added after the live run.
+
+## Final presentation
+
+[Group D presentation](docs/presentation/GroupD_20252SEN454_Kenny_NightWatch_presentation.pptx) · [Demo notes](docs/defence.md)
 
 ## References
 
